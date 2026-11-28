@@ -1,6 +1,12 @@
 # MSKLabsDesk — Değişiklik Günlüğü (CHANGELOG.md)
 > **Amaç:** Git commit ve push öncesinde projede yapılan teknik değişikliklerin versiyon, tarih ve saat bazlı kaydedildiği dokümandır.
 
+## [28.11.2026 - 15:30] - AdSense Kasa Notu (`CREDENTIALS.local.md`) & Başvuru Tamamlandı
+- **Kimlik Kasası (`CREDENTIALS.local.md`):** `6. Google AdSense Hesap Bilgileri` (`msklabs.org@gmail.com`, `pub-2352990136419931`, `9902544132` ve kapatılan eski hesaplar) yerel kasaya eklendi. *(Not: Bu makinede güncel Node.js PATH'te bulunmadığı için `node scripts/vault.js lock` ile `CREDENTIALS.enc` güncellemesi Node.js kurulu ortamda yapılacaktır.)*
+- **Başvuru Durumu:** `msklabs.org` inceleme talebi (`28.11.2026 - 14:46`) gönderildi ve ödeme profili isim/adres bilgileri girildi.
+
+---
+
 ## [28.11.2026 - 14:48] - Kurumsal AdSense Hesabına Geçiş (`msklabs.org@gmail.com`)
 - **Tekil AdSense Hesap Standardı:** Eski iki yinelenen/AdMob bağlantılı hesap (`pub-7458139167668436` ve `pub-8005300749197156`) tamamen iptal edilip kapatıldı; aktif kurumsal yayıncı kimliği **`pub-2352990136419931`** (Müşteri Kimliği: `9902544132`, Etkin Ürün: `İçerik`, E-posta: `msklabs.org@gmail.com`) olarak güncellendi.
 - **Worker & Web Senkronu (`backend/wrangler.toml`, `MSKLabsWeb`):** `ADSENSE_PUBLISHER_ID` / `ADSENSE_CLIENT_ID` ve web arayüzündeki (`ads.txt`, `config.js`, `layout.js`, `index.html`) tüm kimlikler `pub-2352990136419931` ile güncellendi.

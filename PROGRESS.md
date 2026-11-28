@@ -1,6 +1,13 @@
 # MSKLabsDesk — İlerleme ve Durum Raporu (PROGRESS.md)
 > **Amaç:** Geliştirme sürecinde yapılan son işlemlerin, aşamaların ve oturum özetlerinin AI asistanları ve geliştirici tarafından takip edilmesi için kullanılır.
 
+## 📌 Son Güncelleme [28.11.2026 - 15:30] — ADSENSE BAŞVURUSU İLETİLDİ & KASA KAYDI EKLENDİ [✓]
+* **Kasa & Başvuru Özeti:**
+  1. `CREDENTIALS.local.md` içine **6. Google AdSense Hesap Bilgileri** eklendi (`CREDENTIALS.enc` kilitlemesi güncel Node.js bulunan ortamda `node scripts/vault.js lock` ile tamamlanacak).
+  2. `msklabs.org@gmail.com` (`pub-2352990136419931`) üzerinden `msklabs.org` inceleme talebi (`28.11.2026 - 14:46`) ve ödeme profili isim/adres bilgileri tamamlandı.
+
+---
+
 ## 📌 Son Güncelleme [28.11.2026 - 14:48] — KURUMSAL ADSENSE HESABI (`pub-2352990136419931`) & CANLI YAYIN [✓]
 * **Hesap & Yapılandırma:**
   1. **Temiz Kurumsal Hesap:** Eski `pub-7458139167668436` ve `pub-8005300749197156` (AdSense + AdMob) hesapları tamamen kapatıldı; `msklabs.org@gmail.com` (**Yayıncı Kimliği:** `pub-2352990136419931`, **Müşteri Kimliği:** `9902544132`, **Etkin Ürün:** `İçerik`) aktif tek hesap olarak tanımlandı.
