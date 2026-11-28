@@ -1,6 +1,12 @@
 # MSKLabsDesk — Değişiklik Günlüğü (CHANGELOG.md)
 > **Amaç:** Git commit ve push öncesinde projede yapılan teknik değişikliklerin versiyon, tarih ve saat bazlı kaydedildiği dokümandır.
 
+## [28.11.2026 - 15:43] - Node.js LTS Kurulumu & `CREDENTIALS.enc` Kasa Kilitleme
+- **Ortam & Doğrulama:** `Node.js v26.13.1` (`OpenJS.NodeJS.LTS`) kuruldu; `MSKLabsWeb` JS dosyaları (`ads-loader.js`, `layout.js`, `config.js`) `node --check` ile 0 hata doğrulandı.
+- **Kimlik Kasası (`CREDENTIALS.enc`):** `node scripts/vault.js lock` ile `CREDENTIALS.local.md` (AdSense `msklabs.org@gmail.com` / `pub-2352990136419931` / `9902544132`) AES-256-GCM kasasına (`3268` bayt) kilitlendi.
+
+---
+
 ## [28.11.2026 - 15:30] - AdSense Kasa Notu (`CREDENTIALS.local.md`) & Başvuru Tamamlandı
 - **Kimlik Kasası (`CREDENTIALS.local.md`):** `6. Google AdSense Hesap Bilgileri` (`msklabs.org@gmail.com`, `pub-2352990136419931`, `9902544132` ve kapatılan eski hesaplar) yerel kasaya eklendi. *(Not: Bu makinede güncel Node.js PATH'te bulunmadığı için `node scripts/vault.js lock` ile `CREDENTIALS.enc` güncellemesi Node.js kurulu ortamda yapılacaktır.)*
 - **Başvuru Durumu:** `msklabs.org` inceleme talebi (`28.11.2026 - 14:46`) gönderildi ve ödeme profili isim/adres bilgileri girildi.

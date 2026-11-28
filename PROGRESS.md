@@ -1,6 +1,13 @@
 # MSKLabsDesk — İlerleme ve Durum Raporu (PROGRESS.md)
 > **Amaç:** Geliştirme sürecinde yapılan son işlemlerin, aşamaların ve oturum özetlerinin AI asistanları ve geliştirici tarafından takip edilmesi için kullanılır.
 
+## 📌 Son Güncelleme [28.11.2026 - 15:43] — NODE.JS KURULUMU & CREDENTIALS.ENC KİLİTLENDİ [✓]
+* **Tamamlanan İşlemler:**
+  1. `Node.js v26.13.1` (`winget`) kuruldu ve `MSKLabsWeb` JS sözdizimi (`node --check`) 0 hata ile doğrulandı.
+  2. `CREDENTIALS.local.md` içindeki AdSense bilgileri (`pub-2352990136419931`, `9902544132`, `msklabs.org@gmail.com`) `CREDENTIALS.enc` (`3268` bayt, AES-256-GCM) kasasına kilitlendi.
+
+---
+
 ## 📌 Son Güncelleme [28.11.2026 - 15:30] — ADSENSE BAŞVURUSU İLETİLDİ & KASA KAYDI EKLENDİ [✓]
 * **Kasa & Başvuru Özeti:**
   1. `CREDENTIALS.local.md` içine **6. Google AdSense Hesap Bilgileri** eklendi (`CREDENTIALS.enc` kilitlemesi güncel Node.js bulunan ortamda `node scripts/vault.js lock` ile tamamlanacak).
