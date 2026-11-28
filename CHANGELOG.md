@@ -1,6 +1,12 @@
 # MSKLabsDesk — Değişiklik Günlüğü (CHANGELOG.md)
 > **Amaç:** Git commit ve push öncesinde projede yapılan teknik değişikliklerin versiyon, tarih ve saat bazlı kaydedildiği dokümandır.
 
+## [28.11.2026 - 14:48] - Kurumsal AdSense Hesabına Geçiş (`msklabs.org@gmail.com`)
+- **Tekil AdSense Hesap Standardı:** Eski iki yinelenen/AdMob bağlantılı hesap (`pub-7458139167668436` ve `pub-8005300749197156`) tamamen iptal edilip kapatıldı; aktif kurumsal yayıncı kimliği **`pub-2352990136419931`** (Müşteri Kimliği: `9902544132`, Etkin Ürün: `İçerik`, E-posta: `msklabs.org@gmail.com`) olarak güncellendi.
+- **Worker & Web Senkronu (`backend/wrangler.toml`, `MSKLabsWeb`):** `ADSENSE_PUBLISHER_ID` / `ADSENSE_CLIENT_ID` ve web arayüzündeki (`ads.txt`, `config.js`, `layout.js`, `index.html`) tüm kimlikler `pub-2352990136419931` ile güncellendi.
+
+---
+
 ## [28.11.2026 - 14:18] - AdSense Hesap Konsolidasyonu ve Yayıncı Kimliği Güncellemesi
 - **Tekil AdSense Hesap Standardı:** Yinelenen `pub-7458139167668436` (`mskaymaz05@gmail.com`) hesabı kapatıldı; aktif yayıncı kimliği **`pub-8005300749197156`** (Müşteri Kimliği: `5102466332`, `mustafasalihkaymaz@gmail.com`) olarak tekilleştirildi.
 - **Worker Ortam Değişkenleri (`backend/wrangler.toml`):** `[vars]` altına `ADSENSE_PUBLISHER_ID = "pub-8005300749197156"` ve `ADSENSE_CLIENT_ID = "ca-pub-8005300749197156"` eklendi.

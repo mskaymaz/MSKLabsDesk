@@ -1,6 +1,13 @@
 # MSKLabsDesk — İlerleme ve Durum Raporu (PROGRESS.md)
 > **Amaç:** Geliştirme sürecinde yapılan son işlemlerin, aşamaların ve oturum özetlerinin AI asistanları ve geliştirici tarafından takip edilmesi için kullanılır.
 
+## 📌 Son Güncelleme [28.11.2026 - 14:48] — KURUMSAL ADSENSE HESABI (`pub-2352990136419931`) & CANLI YAYIN [✓]
+* **Hesap & Yapılandırma:**
+  1. **Temiz Kurumsal Hesap:** Eski `pub-7458139167668436` ve `pub-8005300749197156` (AdSense + AdMob) hesapları tamamen kapatıldı; `msklabs.org@gmail.com` (**Yayıncı Kimliği:** `pub-2352990136419931`, **Müşteri Kimliği:** `9902544132`, **Etkin Ürün:** `İçerik`) aktif tek hesap olarak tanımlandı.
+  2. **Senkronizasyon:** `backend/wrangler.toml` ve `MSKLabsWeb` (`ads.txt`, `public/ads.txt`, `config.js`, `layout.js`, `index.html`, `README.md`) yeni kimlikle güncellendi.
+
+---
+
 ## 📌 Son Güncelleme [28.11.2026 - 14:18] — ADSENSE HESAP TEKİLLEŞTİRME & WEB UYUMLULUK DÜZELTMELERİ [✓]
 * **Hesap & Yapılandırma:**
   1. **Yinelenen Hesap Kapatıldı:** `mskaymaz05@gmail.com` (`pub-7458139167668436`) kapatıldı; tek aktif AdSense hesabı `mustafasalihkaymaz@gmail.com` (**Yayıncı Kimliği:** `pub-8005300749197156`, **Müşteri Kimliği:** `5102466332`) olarak belirlendi.
