@@ -12,10 +12,10 @@ import {
 } from 'lucide-react';
 import { api } from '../../services/api';
 import { Button } from '../ui/Button';
-import { WebAnalyticsCards } from './WebAnalyticsCards';
+import { WebAnalyticsCards, buildGaUrl } from './WebAnalyticsCards';
 
 const STORAGE_KEY = 'msklabs_analytics_embed_url';
-const GA_CONSOLE_URL = 'https://analytics.google.com/analytics/web/#/realtime';
+const GA_CONSOLE_URL = buildGaUrl('realtime/overview');
 
 const isValidEmbedUrl = (url: string): boolean => {
   if (!url || typeof url !== 'string') return false;

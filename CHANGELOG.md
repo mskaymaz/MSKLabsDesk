@@ -1,6 +1,13 @@
 # MSKLabsDesk — Değişiklik Günlüğü (CHANGELOG.md)
 > **Amaç:** Git commit ve push öncesinde projede yapılan teknik değişikliklerin versiyon, tarih ve saat bazlı kaydedildiği dokümandır.
 
+## [03.12.2026 - 14:51] - GA4 Kurumsal Yetki Devri, AdSense Bağlantısı & Panel `authuser` Yönlendirmesi
+- **GA4 Yetki & AdSense Bağlantısı:** `536224806` (MSK Labs Web) mülkü ve `393654074` (MskLabs.org) hesabı için `msklabs.org@gmail.com` adresine **Yönetici** yetkisi tanımlandı; AdSense (`pub-2352990136419931`) ürün bağlantısı etkinleştirildi.
+- **Panel Yönlendirmeleri (`WebAnalyticsCards.tsx`, `WebAnalyticsTab.tsx`):** `buildGaUrl` yardımcısı ile tüm dış GA4 konsol bağlantıları `?authuser=msklabs.org@gmail.com#/p536224806/...` adresine yönlendirildi.
+- **Doğrulama:** `frontend` altında `npm run build` (`tsc -b && vite build`) 0 hata ile tamamlandı.
+
+---
+
 ## [28.11.2026 - 15:43] - Node.js LTS Kurulumu & `CREDENTIALS.enc` Kasa Kilitleme
 - **Ortam & Doğrulama:** `Node.js v26.13.1` (`OpenJS.NodeJS.LTS`) kuruldu; `MSKLabsWeb` JS dosyaları (`ads-loader.js`, `layout.js`, `config.js`) `node --check` ile 0 hata doğrulandı.
 - **Kimlik Kasası (`CREDENTIALS.enc`):** `node scripts/vault.js lock` ile `CREDENTIALS.local.md` (AdSense `msklabs.org@gmail.com` / `pub-2352990136419931` / `9902544132`) AES-256-GCM kasasına (`3268` bayt) kilitlendi.

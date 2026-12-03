@@ -17,9 +17,15 @@ interface PlatformStats {
   posts: number;
 }
 
+const GA_PROPERTY_ID = '536224806';
+const GA_AUTH_USER = 'msklabs.org@gmail.com';
+
+export const buildGaUrl = (hashPath: string): string =>
+  `https://analytics.google.com/analytics/web/?authuser=${encodeURIComponent(GA_AUTH_USER)}#/p${GA_PROPERTY_ID}/${hashPath}`;
+
 const GA_CARDS = [
   {
-    href: 'https://analytics.google.com/analytics/web/#/realtime',
+    href: buildGaUrl('realtime/overview'),
     title: 'Anlık Ziyaretçiler',
     desc: 'Son 30 dakikadaki canlı kullanıcılar ve aktif sayfalar',
     bg: 'rgba(59, 130, 246, 0.15)',
@@ -27,7 +33,7 @@ const GA_CARDS = [
     Icon: Users,
   },
   {
-    href: 'https://analytics.google.com/analytics/web/#/reports/dashboard',
+    href: buildGaUrl('reports/intelligenthome'),
     title: 'Bölgesel Harita',
     desc: 'Türkiye illeri ve dünya genelinde ziyaretçi yoğunluğu',
     bg: 'rgba(34, 197, 94, 0.15)',
@@ -35,7 +41,7 @@ const GA_CARDS = [
     Icon: MapPin,
   },
   {
-    href: 'https://analytics.google.com/analytics/web/#/reports/reportinghub',
+    href: buildGaUrl('reports/reportinghub'),
     title: 'Popüler Sayfalar',
     desc: 'Blog makaleleri, uygulamalar ve sayfa görüntüleme sayıları',
     bg: 'rgba(168, 85, 247, 0.15)',
@@ -43,7 +49,7 @@ const GA_CARDS = [
     Icon: FileText,
   },
   {
-    href: 'https://analytics.google.com/analytics/web/#/reports/dashboard',
+    href: buildGaUrl('reports/intelligenthome'),
     title: 'Trafik & Arama',
     desc: 'Google organik arama, doğrudan ve yönlendiren kaynaklar',
     bg: 'rgba(245, 158, 11, 0.15)',
