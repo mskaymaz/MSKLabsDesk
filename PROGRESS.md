@@ -1,6 +1,14 @@
 # MSKLabsDesk — İlerleme ve Durum Raporu (PROGRESS.md)
 > **Amaç:** Geliştirme sürecinde yapılan son işlemlerin, aşamaların ve oturum özetlerinin AI asistanları ve geliştirici tarafından takip edilmesi için kullanılır.
 
+## 📌 Son Güncelleme [03.12.2026 - 17:25] — 14 BLOG YAZISI (28 ÇEVİRİ) DENETİM DÜZELTMELERİ & D1 SENKRONU [✓]
+* **Tamamlanan İşlemler:**
+  1. **9 Tam Yeniden Çeviri (`MSKLabsWeb`):** `BIZ-001` (`EN`/`AR`), `BIZ-002` (`EN`/`AR`), `AN-001` (`EN`/`AR`), `GUN-001` (`EN`/`AR` + `TR` `yayılabileri` → `yayılabiliyor`) ve `GUN-002` (`AR`) hiçbir kısaltma veya özetleme olmadan Türkçe kaynağa `1:1` sadakatle yeniden çevrildi.
+  2. **19 Hedefli Düzeltme:** `BIZ-003`–`BIZ-008`, `AN-002`–`AN-004` (`EN`/`AR`) ve `GUN-002` (`EN`) terminoloji, kavram, özet ve anlam düzeltmeleri uygulandı (`blog.js?v=20261203_03`, `blog_posts.json`).
+  3. **Kural & D1 Senkronu:** `AGENTS.md` içine metinlerde sıfır uzunluk/kelime sınırı kuralı eklendi; `msklabsdesk_db` (`post_1`–`post_5`) ve Cloudflare Pages (`dist/`) güncellendi.
+
+---
+
 ## 📌 Son Güncelleme [28.11.2026 - 15:43] — NODE.JS KURULUMU & CREDENTIALS.ENC KİLİTLENDİ [✓]
 * **Tamamlanan İşlemler:**
   1. `Node.js v26.13.1` (`winget`) kuruldu ve `MSKLabsWeb` JS sözdizimi (`node --check`) 0 hata ile doğrulandı.

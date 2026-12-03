@@ -54,3 +54,8 @@
 ## Response Budget & Commit Format (Mandatory)
 - **<= 10 Lines Limit:** Keep ALL replies concise, bulleted, and strictly **<= 10 lines total** (1–3 lines for Yes/No, max 1–2 lines/single sentence per bullet). No unrequested elaboration unless asked.
 - **Commit Format:** On user-approved commits, summarize the change clearly in Turkish followed by `(yy/mm/dd_hh.mm)` (e.g., `Aktif hesap okuma düzeltildi (26/11/25_15.42)`).
+
+## 10. `blogs` İçerik Aktarımı ve Birebir Çeviri Kuralı
+- **`blogs` Metinlerinde Sıfır Değişiklik:** `D:\Code\mskaymaz\blogs` reposundan alınan yazılarda hiçbir düzeltme, değiştirme, ekleme, kısaltma, uzatma, yumuşatma veya noktalama değişikliği **kesinlikle yapılmaz**; Türkçe metin birebir aktarılır.
+- **Birebir EN / AR Çeviri:** İngilizce (`EN`) ve Arapça (`AR`) çevirilerde de anlam, üslup veya ifade hafifletilmeden/yumuşatılmadan mümkün olan en sadık ve birebir karşılık verilir; Türkçe okuyanın anladığının aynısı diğer dillerde de anlaşılmalıdır.
+- **Sıfır Uzunluk/Kelime Sınırı:** Yazılarda, bloglarda ve açıklama metinlerinde kelime, harf veya satır sayısı sınırı uygulanmaz; metinler ne kadar yazıldıysa o kadar eksiksiz yayınlanır.
