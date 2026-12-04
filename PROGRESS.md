@@ -1,6 +1,13 @@
 # MSKLabsDesk — İlerleme ve Durum Raporu (PROGRESS.md)
 > **Amaç:** Geliştirme sürecinde yapılan son işlemlerin, aşamaların ve oturum özetlerinin AI asistanları ve geliştirici tarafından takip edilmesi için kullanılır.
 
+## 📌 Son Güncelleme [04.12.2026 - 09:24] — MOBİL PWA UYARISI & `/assets/index.html` 404 DÜZELTMESİ [✓]
+* **Tamamlanan İşlemler:**
+  1. `MSKLabsWeb` vitrin sayfalarından (`apps.html`, `index.html`) PWA `manifest` bağlantısı ve `VitePWA` otomatik `manifest`/`registerSW` enjeksiyonu kaldırıldı (`manifest.json` `start_url: "/"` ile yalnızca `ist.html` için korundu).
+  2. Eski bozuk kısayollar için `src/index.ts` içine `/assets/index.html` → `/` (`301`) yönlendirmesi eklendi; Cloudflare canlıya dağıtıldı.
+
+---
+
 ## 📌 Son Güncelleme [03.12.2026 - 17:25] — 14 BLOG YAZISI (28 ÇEVİRİ) DENETİM DÜZELTMELERİ & D1 SENKRONU [✓]
 * **Tamamlanan İşlemler:**
   1. **9 Tam Yeniden Çeviri (`MSKLabsWeb`):** `BIZ-001` (`EN`/`AR`), `BIZ-002` (`EN`/`AR`), `AN-001` (`EN`/`AR`), `GUN-001` (`EN`/`AR` + `TR` `yayılabileri` → `yayılabiliyor`) ve `GUN-002` (`AR`) hiçbir kısaltma veya özetleme olmadan Türkçe kaynağa `1:1` sadakatle yeniden çevrildi.
