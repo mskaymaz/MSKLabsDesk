@@ -1,6 +1,12 @@
 # MSKLabsDesk — İlerleme ve Durum Raporu (PROGRESS.md)
 > **Amaç:** Geliştirme sürecinde yapılan son işlemlerin, aşamaların ve oturum özetlerinin AI asistanları ve geliştirici tarafından takip edilmesi için kullanılır.
 
+## 📌 Son Güncelleme [04.12.2026 - 09:45] — `IST-001` İSTATİSTİK YAPISI & WEB AKTARIM KURALI EKLENDİ [✓]
+* **Tamamlanan İşlemler:**
+  1. `MSKLabsDesk/AGENTS.md` ve `MSKLabsWeb/AGENTS.md` içine `IST-001` tek-dosya (`TR`/`EN`/`AR`) doğrulaması, her dil bölümüne ait 4 metrikli (**Harf/Karakter, Kelime, Satır, Paragraf**) istatistik yapısı kontrolü ve bu istatistik verilerinin web arayüzüne aktarılmaması kuralı işlendi.
+
+---
+
 ## 📌 Son Güncelleme [04.12.2026 - 09:24] — MOBİL PWA UYARISI & `/assets/index.html` 404 DÜZELTMESİ [✓]
 * **Tamamlanan İşlemler:**
   1. `MSKLabsWeb` vitrin sayfalarından (`apps.html`, `index.html`) PWA `manifest` bağlantısı ve `VitePWA` otomatik `manifest`/`registerSW` enjeksiyonu kaldırıldı (`manifest.json` `start_url: "/"` ile yalnızca `ist.html` için korundu).
