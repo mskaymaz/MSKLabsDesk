@@ -53,7 +53,7 @@
 
 ## Response Budget & Commit Format (Mandatory)
 - **<= 10 Lines Limit:** Keep ALL replies concise, bulleted, and strictly **<= 10 lines total** (1–3 lines for Yes/No, max 1–2 lines/single sentence per bullet). No unrequested elaboration unless asked.
-- **Commit Format:** On user-approved commits, summarize the change clearly in Turkish followed by `(yy/mm/dd_hh.mm)` (e.g., `Aktif hesap okuma düzeltildi (26/11/25_15.42)`).
+- **Commit Format:** On user-approved commits, summarize the change clearly in Turkish followed by `(yy/mm/dd_hh.mm - ev)` or `(yy/mm/dd_hh.mm - işyeri)` (e.g., `HTML dönüşümü istişaresi yapıldı (26/12/07_19.20 - ev)`). Bundan sonraki tüm commit ve push notlarında tarih ve saatten sonra çalışılan konum (`ev` veya `işyeri`) mutlaka belirtilir.
 
 ## 10. `blogs` İçerik Aktarımı ve Birebir Çeviri Kuralı
 - **`blogs` Metinlerinde Sıfır Değişiklik:** `D:\Code\mskaymaz\blogs` reposundan alınan yazılarda hiçbir düzeltme, değiştirme, ekleme, kısaltma, uzatma, yumuşatma veya noktalama değişikliği **kesinlikle yapılmaz**; Türkçe metin birebir aktarılır.

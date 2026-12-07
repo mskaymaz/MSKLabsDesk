@@ -1,6 +1,14 @@
 # MSKLabsDesk — İlerleme ve Durum Raporu (PROGRESS.md)
 > **Amaç:** Geliştirme sürecinde yapılan son işlemlerin, aşamaların ve oturum özetlerinin AI asistanları ve geliştirici tarafından takip edilmesi için kullanılır.
 
+## 📌 Son Güncelleme [07.12.2026 - 19:20] — HTML DÖNÜŞÜMÜ İSTİŞARESİ & ARAMA MOTORU KORUMALARI [✓]
+* **Tamamlanan İşlemler:**
+  1. **HTML Dönüşümü İstişaresi & Görev Planı:** `MSKLabsWeb` mevcut çalışır yapısının `js` dalına yedeklenip `main` dalında saf Türkçe (`TR`), JS içerik yüklemesiz statik HTML ve tek `/blog` çatısına geçirilmesi için `tasks_web_statik_gecis.md` oluşturuldu.
+  2. **Arama Motoru Kapatma (`panel.msklabs.org` & `dev.msklabs.org`):** `frontend/index.html` (`noindex, nofollow`), `frontend/public/robots.txt` (`Disallow: /`) ve `MSKLabsWeb/src/index.ts` (`dev.` için `X-Robots-Tag: noindex, nofollow` + `/robots.txt`) eklendi.
+  3. **Süreç Kuralı (`AGENTS.md`):** Commit ve push notlarına tarih-saatten sonra `ev` / `işyeri` konum bilgisi eklenmesi kuralı kaydedildi.
+
+---
+
 ## 📌 Son Güncelleme [04.12.2026 - 09:45] — `IST-001` İSTATİSTİK YAPISI & WEB AKTARIM KURALI EKLENDİ [✓]
 * **Tamamlanan İşlemler:**
   1. `MSKLabsDesk/AGENTS.md` ve `MSKLabsWeb/AGENTS.md` içine `IST-001` tek-dosya (`TR`/`EN`/`AR`) doğrulaması, her dil bölümüne ait 4 metrikli (**Harf/Karakter, Kelime, Satır, Paragraf**) istatistik yapısı kontrolü ve bu istatistik verilerinin web arayüzüne aktarılmaması kuralı işlendi.
