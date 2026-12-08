@@ -6,6 +6,7 @@
   1. **E-Posta Onay Bağlantısı (`MSKLabsDesk` + `MSKLabsWeb`):** `support.ts` ve `comments.ts` içinde `workers.dev` origin'i yerine `getPublicVerifyBaseUrl()` ile `https://msklabs.org/api/.../verify` üretimi sağlandı; `MSKLabsWeb/src/index.ts` üzerine `GET/HEAD` `/api/support/verify` ve `/api/comments/verify` proxy rotası eklenerek Chrome'un *"site sahte görünüyor"* (lookalike) uyarısı giderildi.
   2. **Karanlık Tema Güvenlik Doğrulaması (`MSKLabsWeb`):** `assets/css/global.css` içine eksik `--bg-surface-alt`, `--bg-input` ve `--text-primary` tema token'ları eklendi; `destek.html` `#supportCaptchaQuestion` bileşeni `--bg-surface` token'ına bağlanarak beyaz-üzeri-beyaz görünüm sorunu çözüldü.
   3. **Talep Türü Açılır Listesi (`MSKLabsWeb`):** `destek.html` üzerindeki talep türü butonları ikonlu `<select id="categoryInput">` açılır listesine dönüştürüldü ve varsayılan seçim `❤️ Teşekkür / Övgü` (`tesekkur`) olarak ayarlandı.
+  4. **Date Counter `v1.1.2` Web Eşitlemesi (`MSKLabsWeb`):** `apps/date_counter.html`, `download.html` ve `assets/js/apps-data.js` içindeki `v1.1.1` referansları `v1.1.2` ile eşitlenip Cloudflare'e dağıtıldı.
 
 ---
 
