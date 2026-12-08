@@ -1,11 +1,27 @@
 # MSKLabsDesk — İlerleme ve Durum Raporu (PROGRESS.md)
 > **Amaç:** Geliştirme sürecinde yapılan son işlemlerin, aşamaların ve oturum özetlerinin AI asistanları ve geliştirici tarafından takip edilmesi için kullanılır.
 
+## 📌 Son Güncelleme [08.12.2026 - 10:08] — E-POSTA ONAY LOOKALİKE & KARANLIK TEMA CAPTCHA DÜZELTMESİ [✓]
+* **Tamamlanan İşlemler:**
+  1. **E-Posta Onay Bağlantısı (`MSKLabsDesk` + `MSKLabsWeb`):** `support.ts` ve `comments.ts` içinde `workers.dev` origin'i yerine `getPublicVerifyBaseUrl()` ile `https://msklabs.org/api/.../verify` üretimi sağlandı; `MSKLabsWeb/src/index.ts` üzerine `GET/HEAD` `/api/support/verify` ve `/api/comments/verify` proxy rotası eklenerek Chrome'un *"site sahte görünüyor"* (lookalike) uyarısı giderildi.
+  2. **Karanlık Tema Güvenlik Doğrulaması (`MSKLabsWeb`):** `assets/css/global.css` içine eksik `--bg-surface-alt`, `--bg-input` ve `--text-primary` tema token'ları eklendi; `destek.html` `#supportCaptchaQuestion` bileşeni `--bg-surface` token'ına bağlanarak beyaz-üzeri-beyaz görünüm sorunu çözüldü.
+
+---
+
 ## 📌 Son Güncelleme [07.12.2026 - 19:20] — HTML DÖNÜŞÜMÜ İSTİŞARESİ & ARAMA MOTORU KORUMALARI [✓]
 * **Tamamlanan İşlemler:**
   1. **HTML Dönüşümü İstişaresi & Görev Planı:** `MSKLabsWeb` mevcut çalışır yapısının `js` dalına yedeklenip `main` dalında saf Türkçe (`TR`), JS içerik yüklemesiz statik HTML ve tek `/blog` çatısına geçirilmesi için `tasks_web_statik_gecis.md` oluşturuldu.
   2. **Arama Motoru Kapatma (`panel.msklabs.org` & `dev.msklabs.org`):** `frontend/index.html` (`noindex, nofollow`), `frontend/public/robots.txt` (`Disallow: /`) ve `MSKLabsWeb/src/index.ts` (`dev.` için `X-Robots-Tag: noindex, nofollow` + `/robots.txt`) eklendi.
   3. **Süreç Kuralı (`AGENTS.md`):** Commit ve push notlarına tarih-saatten sonra `ev` / `işyeri` konum bilgisi eklenmesi kuralı kaydedildi.
+
+---
+
+## 📌 Son Güncelleme [04.12.2026 - 16:32] — `ANI-005` & `ANI-006` YAYINI + PAZARTESİ NOTU [✓]
+* **Tamamlanan İşlemler:**
+  1. `ANI-005` (*Lavaboda Abdest, İsraf Haramdır*) ve `ANI-006` (*Miss Doç. Fati Dans Dersinde*) yazıları TR/EN/AR içerikleri ve `.webp` görselleriyle `MSKLabsWeb` (`0e49900`) reposuna eklendi ve Cloudflare (`uygulamalar`) canlıya dağıtıldı.
+* **Pazartesi Planlanan Notlar:**
+  1. `MSKLabsWeb/wrangler.toml` içindeki Worker adının (`name = "uygulamalar"`) `msklabs-web` gibi anlamlı bir ada taşınması (Cloudflare route ve secret'lar kontrol edilerek).
+  2. Hafta sonu `guncel` kategorisine eklenecek 3–4 yeni makale sonrasında tüm yeni URL'lerin (`an005`, `an006` ve yeni `guncel` yazıları) toplu olarak Google Search Console üzerinden dizine eklenmesi / `sitemap.xml` yenilenmesi.
 
 ---
 

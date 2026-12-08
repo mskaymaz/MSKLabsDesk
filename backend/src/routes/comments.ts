@@ -2,7 +2,7 @@
  * MSKLabsDesk â€” Blog Yorum API Endpoints (POST & GET /api/comments, GET /api/comments/verify)
  */
 
-import { EmailEnv, sendEmail, escapeHtml } from '../utils/email';
+import { EmailEnv, sendEmail, escapeHtml, getPublicVerifyBaseUrl } from '../utils/email';
 
 export interface CommentPayload {
   post_type: 'bizce' | 'aniltilar' | 'guncel';
@@ -101,7 +101,7 @@ export async function handleCommentSubmission(request: Request, env: { DB: D1Dat
     ).run();
 
     // 3. E-Posta Onay BaÄŸlantÄ±larÄ±nÄ±n HazÄ±rlanmasÄ±
-    const origin = new URL(request.url).origin;
+    const origin = getPublicVerifyBaseUrl(request.url);
     const confirmUrl = `${origin}/api/comments/verify?token=${verificationToken}&action=confirm`;
     const cancelUrl = `${origin}/api/comments/verify?token=${verificationToken}&action=cancel`;
 

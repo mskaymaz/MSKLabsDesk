@@ -238,3 +238,19 @@ export async function sendEmail(options: EmailOptions, env: EmailEnv): Promise<E
   await recordEmailAudit(env, options, 'MOCK', 200, true);
   return { success: true, messageId: `sim_${Date.now()}`, provider: 'MOCK' };
 }
+
+/**
+ * E-posta onay bağlantıları için tarayıcı lookalike uyarısına takılmayan kamusal alan adını döndürür.
+ */
+export function getPublicVerifyBaseUrl(requestUrl: string): string {
+  const url = new URL(requestUrl);
+  if (
+    url.hostname === 'localhost' ||
+    url.hostname === '127.0.0.1' ||
+    url.hostname === 'msklabs.org' ||
+    url.hostname === 'dev.msklabs.org'
+  ) {
+    return url.origin;
+  }
+  return 'https://msklabs.org';
+}

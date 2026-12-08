@@ -2,7 +2,7 @@
  * MSKLabsDesk — Destek & Talep Formu API Endpoint (POST /api/support)
  */
 
-import { EmailEnv, sendEmail } from '../utils/email';
+import { EmailEnv, sendEmail, getPublicVerifyBaseUrl } from '../utils/email';
 import { AIEnv, analyzeSupportTicketWithAI } from '../utils/ai';
 import { validateEmailAddress } from '../utils/emailValidation';
 import { getTicketConfirmationEmail, Language } from '../utils/emailTemplates';
@@ -167,7 +167,7 @@ export async function handleSupportSubmission(
     // 4. Otomatik E-Posta Gönderimi (Yalnızca e-posta geçerliyse)
     if (isEmailValid) {
       const userLang = (rawPayload.lang === 'en' || rawPayload.lang === 'ar') ? (rawPayload.lang as Language) : 'tr';
-      const origin = new URL(request.url).origin;
+      const origin = getPublicVerifyBaseUrl(request.url);
       const verifyLinks = verificationToken
         ? {
             confirmUrl: `${origin}/api/support/verify?token=${verificationToken}&action=confirm`,
