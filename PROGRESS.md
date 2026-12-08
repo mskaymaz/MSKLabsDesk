@@ -10,6 +10,7 @@
   5. **RAR Arşiv Şifresi Temizliği (`MSKLabsWeb`):** Doğrudan `.exe` dağıtımına geçildiği için `apps/date_counter.html`, `app.html` ve `faq.html` (TR/EN/AR) içindeki tüm RAR arşiv şifresi yapıları kaldırılıp canlıya dağıtıldı.
   6. **İndirme Başlığı & Sürüm Rozeti Standardı (`MSKLabsWeb`):** `app.html` ve tüm `apps/*.html` sayfalarında başlık `İndirme Seçenekleri` olarak tekilleştirildi; sürüm bilgisi kart içinden başlığın sağına (`Uygulama Versiyonu: v...`) taşınarak canlıya dağıtıldı.
   7. **Uygulama Gerçek Sürüm & Durum Eşitlemesi (`MSKLabsWeb`):** Tüm `apps/*.html` sayfalarındaki `Geliştirme Devam Ediyor` ibareleri kaldırıldı; repolardaki gerçek sürümler (`HaydiNamaza` `v1.0.5`, `RekatSay` `v1.3.2`, `DeskPilot` `v0.1.0`, `GCPilUyarı` `v1.1.0`, `EnYakın` `v1.2.0`) `apps/*.html`, `apps-data.js` ve `global.css` ile eşitlenip canlıya dağıtıldı.
+  8. **Ücretsizdir Rozeti Standardı (`MSKLabsWeb`):** Tüm uygulama sayfalarından `Reklamsız` ve `%100` ifadeleri kaldırılıp ortak `🆓 Ücretsizdir.` rozeti (`global.css`, `app.html`, `apps/*.html`) eklendi ve canlıya dağıtıldı.
 
 ---
 
