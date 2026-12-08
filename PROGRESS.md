@@ -1,6 +1,15 @@
 # MSKLabsDesk — İlerleme ve Durum Raporu (PROGRESS.md)
 > **Amaç:** Geliştirme sürecinde yapılan son işlemlerin, aşamaların ve oturum özetlerinin AI asistanları ve geliştirici tarafından takip edilmesi için kullanılır.
 
+## 📌 Son Güncelleme [08.12.2026 - 17:36] — MSKLabsWeb SAF TR STATİK HTML & TEK `/blog` GEÇİŞİ [✓]
+* **Tamamlanan İşlemler:**
+  1. **Dal Yedekleme (`MSKLabsWeb`):** Eski çok dilli (`TR+EN+AR+JS`) çalışır yapı `js` dalına (`origin/js`) yedeklendi.
+  2. **Saf `TR` Statik HTML Geçişi (`main`):** Tüm kök sayfalar, yasal sayfalar (`--bg-surface` kontrast düzeltmesiyle), sistem sayfaları ve aktif/geliştirme aşamasındaki `apps/*.html` sayfaları `.ad-placeholder` ve `EN`/`AR` bloklarından arındırılarak `data-static="true"` header/footer yapısına geçirildi; bağlantısız eski/stub dosyalar (`download`, `dl`, `changelog`, `roadmap`, `promo`, `ist`, `pages`, `review-route`, `who-we-are`, `apps/date-counter`, `apps/emekli`, `apps/notes`, `apps/docuedit`, `apps/pdflayout`, `public/aniltilar*`) temizlendi.
+  3. **Tek `/blog` Çatısı & 14 Yazı:** `blogs/blog/*.md` içindeki 14 yazının `TR` metni `AGENTS.md` Madde 10–11 uyarınca birebir aktarılıp kendi kapak görselleri, sağ üst yazar/tarih başlığı, `#postPrevNextBox` ve seri yazılarda (`01`–`06`) `#postSeriesBox` ile `blog/<slug>.html` olarak oluşturuldu; `blog/blog.html` en yeniden en eskiye sıralandı (`blog-nedir` `22 Eylül 2026`).
+  4. **Worker, Sitemap & Build:** `src/index.ts` `301` yönlendirmeleri ve `/blog/<slug>` çözümlemesi güncellendi; `vite.config.ts` i18n üretimi kaldırıldı; 30 URL'li temiz `sitemap.xml` ve `ads.txt` doğrulandı (`tsc --noEmit && vite build` PASS).
+
+---
+
 ## 📌 Son Güncelleme [08.12.2026 - 10:08] — E-POSTA ONAY LOOKALİKE & KARANLIK TEMA CAPTCHA DÜZELTMESİ [✓]
 * **Tamamlanan İşlemler:**
   1. **E-Posta Onay Bağlantısı (`MSKLabsDesk` + `MSKLabsWeb`):** `support.ts` ve `comments.ts` içinde `workers.dev` origin'i yerine `getPublicVerifyBaseUrl()` ile `https://msklabs.org/api/.../verify` üretimi sağlandı; `MSKLabsWeb/src/index.ts` üzerine `GET/HEAD` `/api/support/verify` ve `/api/comments/verify` proxy rotası eklenerek Chrome'un *"site sahte görünüyor"* (lookalike) uyarısı giderildi.
