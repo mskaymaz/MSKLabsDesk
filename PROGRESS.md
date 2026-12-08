@@ -8,6 +8,7 @@
   3. **Talep Türü Açılır Listesi (`MSKLabsWeb`):** `destek.html` üzerindeki talep türü butonları ikonlu `<select id="categoryInput">` açılır listesine dönüştürüldü ve varsayılan seçim `❤️ Teşekkür / Övgü` (`tesekkur`) olarak ayarlandı.
   4. **Date Counter `v1.1.2` Web Eşitlemesi (`MSKLabsWeb`):** `apps/date_counter.html`, `download.html` ve `assets/js/apps-data.js` içindeki `v1.1.1` referansları `v1.1.2` ile eşitlenip Cloudflare'e dağıtıldı.
   5. **RAR Arşiv Şifresi Temizliği (`MSKLabsWeb`):** Doğrudan `.exe` dağıtımına geçildiği için `apps/date_counter.html`, `app.html` ve `faq.html` (TR/EN/AR) içindeki tüm RAR arşiv şifresi yapıları kaldırılıp canlıya dağıtıldı.
+  6. **İndirme Başlığı & Sürüm Rozeti Standardı (`MSKLabsWeb`):** `app.html` ve tüm `apps/*.html` sayfalarında başlık `İndirme Seçenekleri` olarak tekilleştirildi; sürüm bilgisi kart içinden başlığın sağına (`Uygulama Versiyonu: v...`) taşınarak canlıya dağıtıldı.
 
 ---
 
