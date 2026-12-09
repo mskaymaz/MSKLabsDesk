@@ -15,7 +15,6 @@ import { Button } from '../ui/Button';
 import { WebAnalyticsCards, buildGaUrl } from './WebAnalyticsCards';
 
 const STORAGE_KEY = 'msklabs_analytics_embed_url';
-const GA_CONSOLE_URL = buildGaUrl('realtime/overview');
 
 const isValidEmbedUrl = (url: string): boolean => {
   if (!url || typeof url !== 'string') return false;
@@ -25,6 +24,8 @@ const isValidEmbedUrl = (url: string): boolean => {
 
 export const WebAnalyticsTab: React.FC = () => {
   const [embedUrl, setEmbedUrl] = useState<string>('');
+  const [gaPropertyId, setGaPropertyId] = useState<string>('');
+  const [gaAuthUser, setGaAuthUser] = useState<string>('');
   const [inputUrl, setInputUrl] = useState<string>('');
   const [iframeLoading, setIframeLoading] = useState<boolean>(true);
   const [saving, setSaving] = useState<boolean>(false);
@@ -63,6 +64,12 @@ export const WebAnalyticsTab: React.FC = () => {
               setEmbedUrl(meta.analytics_embed_url);
               setInputUrl(meta.analytics_embed_url);
               localStorage.setItem(STORAGE_KEY, meta.analytics_embed_url);
+            }
+            if (typeof (meta.ga_property_id || meta.gaPropertyId) === 'string') {
+              setGaPropertyId((meta.ga_property_id || meta.gaPropertyId).trim());
+            }
+            if (typeof (meta.ga_auth_user || meta.gaAuthUser) === 'string') {
+              setGaAuthUser((meta.ga_auth_user || meta.gaAuthUser).trim());
             }
           } catch {
             /* JSON ayrıştırma hatasını yut */
@@ -221,7 +228,7 @@ export const WebAnalyticsTab: React.FC = () => {
           )}
 
           <a
-            href={GA_CONSOLE_URL}
+            href={buildGaUrl('realtime/overview', gaPropertyId || undefined, gaAuthUser || undefined)}
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -305,7 +312,11 @@ export const WebAnalyticsTab: React.FC = () => {
       ) : (
         /* Standalone İstatistik ve Rapor Merkezi */
         <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-          <WebAnalyticsCards platformStats={platformStats} />
+          <WebAnalyticsCards
+            platformStats={platformStats}
+            gaPropertyId={gaPropertyId || undefined}
+            gaAuthUser={gaAuthUser || undefined}
+          />
 
           {/* İsteğe Bağlı Looker Studio Gömme Kutusu */}
           <div style={{

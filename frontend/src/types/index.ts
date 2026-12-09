@@ -495,7 +495,9 @@ export interface AnalyticsSummaryResponse {
   totalCities: number;
   countries: AnalyticsBreakdownItem[];
   cities: AnalyticsBreakdownItem[];
-  source: 'ga4' | 'cache' | 'telemetry';
+  languages?: AnalyticsBreakdownItem[];
+  source: 'ga4' | 'cache' | 'unconfigured' | 'error';
+  notice?: string;
   lastUpdated: string;
 }
 

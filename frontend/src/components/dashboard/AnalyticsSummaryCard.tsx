@@ -19,7 +19,7 @@ export const AnalyticsSummaryCard: React.FC = () => {
   const [data, setData] = useState<AnalyticsSummaryResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
-  const [activeBreakdown, setActiveBreakdown] = useState<'countries' | 'cities'>('countries');
+  const [activeBreakdown, setActiveBreakdown] = useState<'countries' | 'cities' | 'languages'>('countries');
   const [isExpanded, setIsExpanded] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -174,6 +174,12 @@ export const AnalyticsSummaryCard: React.FC = () => {
         </div>
       )}
 
+      {!error && data?.notice && (
+        <div style={{ padding: '8px 12px', backgroundColor: 'rgba(245, 158, 11, 0.12)', color: 'var(--accent-amber, #f59e0b)', borderRadius: '6px', fontSize: '12px' }}>
+          {data.notice}
+        </div>
+      )}
+
       {/* 4'lü Sayısal Özet Metrikleri */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '8px' }}>
         <div
@@ -292,16 +298,49 @@ export const AnalyticsSummaryCard: React.FC = () => {
               >
                 Şehirler ({data?.cities.length ?? 0})
               </button>
+              <button
+                type="button"
+                onClick={() => setActiveBreakdown('languages')}
+                style={{
+                  padding: '3px 8px',
+                  fontSize: '11px',
+                  borderRadius: '4px',
+                  border: '1px solid var(--border-subtle)',
+                  backgroundColor: activeBreakdown === 'languages' ? 'var(--success, #10b981)' : 'var(--bg-secondary)',
+                  color: activeBreakdown === 'languages' ? '#fff' : 'var(--text-secondary)',
+                  cursor: 'pointer',
+                  fontWeight: activeBreakdown === 'languages' ? 600 : 400,
+                }}
+              >
+                Diller ({data?.languages?.length ?? 0})
+              </button>
             </div>
           )}
         </div>
 
         {isExpanded && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', maxHeight: '180px', overflowY: 'auto', paddingRight: '4px' }}>
-            {(activeBreakdown === 'countries' ? (data?.countries || []) : (data?.cities || [])).map((item, idx) => {
-              const maxUsers = Math.max(1, (activeBreakdown === 'countries' ? data?.countries[0]?.users : data?.cities[0]?.users) || 1);
-              const barWidth = Math.min(100, Math.round((item.users / maxUsers) * 100));
-              const barColor = activeBreakdown === 'countries' ? 'var(--accent-primary, #3b82f6)' : 'var(--accent-secondary, #a855f7)';
+            {(() => {
+              const activeList = activeBreakdown === 'countries'
+                ? (data?.countries || [])
+                : activeBreakdown === 'cities'
+                  ? (data?.cities || [])
+                  : (data?.languages || []);
+              const maxUsers = Math.max(1, activeList[0]?.users || 1);
+              const barColor = activeBreakdown === 'countries'
+                ? 'var(--accent-primary, #3b82f6)'
+                : activeBreakdown === 'cities'
+                  ? 'var(--accent-secondary, #a855f7)'
+                  : 'var(--success, #10b981)';
+              if (activeList.length === 0) {
+                return (
+                  <div style={{ fontSize: '11px', color: 'var(--text-muted)', padding: '6px 4px' }}>
+                    Bu dönem için kayıt bulunamadı.
+                  </div>
+                );
+              }
+              return activeList.map((item, idx) => {
+                const barWidth = Math.min(100, Math.round((item.users / maxUsers) * 100));
 
               return (
                 <div
@@ -337,7 +376,8 @@ export const AnalyticsSummaryCard: React.FC = () => {
                   </div>
                 </div>
               );
-            })}
+            });
+            })()}
           </div>
         )}
       </div>

@@ -1,6 +1,14 @@
 # MSKLabsDesk — İlerleme ve Durum Raporu (PROGRESS.md)
 > **Amaç:** Geliştirme sürecinde yapılan son işlemlerin, aşamaların ve oturum özetlerinin AI asistanları ve geliştirici tarafından takip edilmesi için kullanılır.
 
+## 📌 Son Güncelleme [09.12.2026 - 11:16] — PANEL ANALİTİK & ÇOK DİLLİ YORUM ONAYI GÜNCELLEMESİ [✓]
+* **Tamamlanan İşlemler:**
+  1. **GA4 Sahte Fallback Temizliği & Dil Kırılımı (`adminAnalytics.ts`, `ga4.ts`, `AnalyticsSummaryCard.tsx`, `types/index.ts`):** GA4 erişilemediğinde sahte telemetri üretimi kaldırılarak `unconfigured`/`error` durum bildirimi döndürüldü; `pagePath` üzerinden `TR`/`EN`/`AR` trafik kırılımı ve panelde `Diller` sekmesi eklendi (`apiAnalyticsSummary.test.ts` canlı GA4 testi dahil PASS).
+  2. **Yapılandırılabilir GA4 Mülk Ayarı (`WebAnalyticsCards.tsx`, `WebAnalyticsTab.tsx`):** Sabit `GA_PROPERTY_ID` ve `GA_AUTH_USER` değerleri `site_settings` `meta_json` üzerinden okunabilir hale getirildi (`frontend` `npm run build` PASS).
+  3. **Çok Dilli Yorum Onay E-Postası (`comments.ts`):** `lang` (`tr`/`en`/`ar`) desteği ile yorum onay e-postaları ve `/api/comments/verify` doğrulama sayfası üç dilde sunulur hale getirildi.
+
+---
+
 ## 📌 Son Güncelleme [08.12.2026 - 17:36] — MSKLabsWeb SAF TR STATİK HTML & TEK `/blog` GEÇİŞİ [✓]
 * **Tamamlanan İşlemler:**
   1. **Dal Yedekleme (`MSKLabsWeb`):** Eski çok dilli (`TR+EN+AR+JS`) çalışır yapı `js` dalına (`origin/js`) yedeklendi.

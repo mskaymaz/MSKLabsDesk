@@ -213,6 +213,7 @@ export async function fetchGA4Analytics(
         totalCities: cities.length,
         countries,
         cities,
+        languages: [],
       };
     } else {
       // 2. Standart Tarih Aralıklı Rapor (Bugün, 7 Gün, 30 Gün)
@@ -220,29 +221,43 @@ export async function fetchGA4Analytics(
       if (period === '7d') startDate = '7daysAgo';
       if (period === '30d') startDate = '30daysAgo';
 
-      const res = await fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:runReport`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          dateRanges: [{ startDate, endDate: 'today' }],
-          metrics: [
-            { name: 'activeUsers' },
-            { name: 'screenPageViews' },
-            { name: 'sessions' },
-          ],
-          dimensions: [{ name: 'country' }, { name: 'city' }],
+      const [geoRes, langRes] = await Promise.all([
+        fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:runReport`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            dateRanges: [{ startDate, endDate: 'today' }],
+            metrics: [
+              { name: 'activeUsers' },
+              { name: 'screenPageViews' },
+              { name: 'sessions' },
+            ],
+            dimensions: [{ name: 'country' }, { name: 'city' }],
+          }),
         }),
-      });
+        fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:runReport`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            dateRanges: [{ startDate, endDate: 'today' }],
+            metrics: [{ name: 'activeUsers' }],
+            dimensions: [{ name: 'pagePath' }],
+          }),
+        }),
+      ]);
 
-      if (!res.ok) {
-        console.warn(`[GA4 REPORT ERROR] HTTP ${res.status}: ${await res.text()}`);
+      if (!geoRes.ok) {
+        console.warn(`[GA4 REPORT ERROR] HTTP ${geoRes.status}: ${await geoRes.text()}`);
         return null;
       }
 
-      const data = (await res.json()) as any;
+      const data = (await geoRes.json()) as any;
       const rows = data.rows || [];
 
       let totalUsers = 0;
@@ -266,6 +281,28 @@ export async function fetchGA4Analytics(
         countryMap.set(country, (countryMap.get(country) || 0) + users);
         cityMap.set(`${city} (${country})`, (cityMap.get(`${city} (${country})`) || 0) + users);
       }
+
+      const langCounts: Record<'TR' | 'EN' | 'AR', number> = { TR: 0, EN: 0, AR: 0 };
+      if (langRes.ok) {
+        const langData = (await langRes.json()) as any;
+        for (const row of (langData.rows || [])) {
+          const p = String(row.dimensionValues?.[0]?.value || '/').toLowerCase();
+          const u = parseInt(row.metricValues?.[0]?.value || '0', 10);
+          if (p === '/en' || p.startsWith('/en/')) langCounts.EN += u;
+          else if (p === '/ar' || p.startsWith('/ar/')) langCounts.AR += u;
+          else langCounts.TR += u;
+        }
+      }
+      const totalLangUsers = langCounts.TR + langCounts.EN + langCounts.AR;
+      const languages: AnalyticsBreakdownItem[] = (['TR', 'EN', 'AR'] as const)
+        .filter((code) => langCounts[code] > 0)
+        .map((code) => ({
+          name: code,
+          code,
+          users: langCounts[code],
+          percentage: totalLangUsers > 0 ? Math.round((langCounts[code] / totalLangUsers) * 100) : 0,
+        }))
+        .sort((a, b) => b.users - a.users);
 
       const countries: AnalyticsBreakdownItem[] = Array.from(countryMap.entries())
         .map(([name, users]) => ({
@@ -292,6 +329,7 @@ export async function fetchGA4Analytics(
         totalCities: cities.length,
         countries,
         cities,
+        languages,
       };
     }
   } catch (err: any) {

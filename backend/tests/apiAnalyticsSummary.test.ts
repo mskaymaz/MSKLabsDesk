@@ -48,7 +48,7 @@ async function runTests() {
   const unauthRes = await handleAdminGetAnalyticsSummary(unauthReq, env);
   assert(unauthRes.status === 401, 'Yetkisiz erişimde HTTP 401 dönmeli');
 
-  // 2. Yetkili istek - Varsayılan (today)
+  // 2. Yetkili istek - Varsayılan (today, GA4 yapılandırılmamış -> sahte veri dönmemeli)
   const todayReq = new Request('http://localhost:8787/api/v1/admin/analytics/summary', {
     method: 'GET',
     headers: { Authorization: `Bearer ${validSessionToken}` },
@@ -58,13 +58,13 @@ async function runTests() {
   const todayData = await todayRes.json() as any;
   assert(todayData.success === true, 'Response success: true olmalı');
   assert(todayData.period === 'today', 'Varsayılan periyot today olmalı');
-  assert(todayData.activeUsers > 0, 'Aktif kullanıcı sayısı > 0 olmalı');
-  assert(todayData.pageViews >= todayData.activeUsers, 'Sayfa görüntüleme sayısı kullanıcıdan büyük veya eşit olmalı');
-  assert(todayData.totalCountries > 0, 'Toplam ülke sayısı > 0 olmalı');
-  assert(todayData.totalCities > 0, 'Toplam şehir sayısı > 0 olmalı');
-  assert(Array.isArray(todayData.countries), 'countries dizi olmalı');
-  assert(Array.isArray(todayData.cities), 'cities dizi olmalı');
-  assert(todayData.countries[0].name === 'Türkiye', 'En yüksek oranlı ülke Türkiye olmalı');
+  assert(todayData.source === 'unconfigured', 'GA4 eksikse source unconfigured olmalı');
+  assert(todayData.activeUsers === 0, 'Sahte aktif kullanıcı üretilmemeli (0 olmalı)');
+  assert(todayData.pageViews === 0, 'Sahte sayfa görüntüleme üretilmemeli (0 olmalı)');
+  assert(Array.isArray(todayData.countries) && todayData.countries.length === 0, 'countries boş dizi olmalı');
+  assert(Array.isArray(todayData.cities) && todayData.cities.length === 0, 'cities boş dizi olmalı');
+  assert(Array.isArray(todayData.languages), 'languages dizi olmalı');
+  assert(typeof todayData.notice === 'string' && todayData.notice.length > 0, 'notice açıklaması dönmeli');
   assert(typeof todayData.lastUpdated === 'string', 'lastUpdated zaman damgası dönmeli');
 
   // 3. Anlık (realtime) periyodu testi
@@ -76,9 +76,9 @@ async function runTests() {
   assert(realtimeRes.status === 200, 'Realtime istekte HTTP 200 dönmeli');
   const realtimeData = await realtimeRes.json() as any;
   assert(realtimeData.period === 'realtime', 'Periyot realtime olmalı');
-  assert(realtimeData.activeUsers >= 3, 'Realtime aktif kullanıcı sayısı makul olmalı');
+  assert(realtimeData.source === 'unconfigured', 'Realtime unconfigured olmalı');
 
-  // 4. Haftalık (7d) ve Aylık (30d) testi
+  // 4. Haftalık (7d) testi
   const weekReq = new Request('http://localhost:8787/api/v1/admin/analytics/summary?period=7d', {
     method: 'GET',
     headers: { Authorization: `Bearer ${validSessionToken}` },
@@ -86,15 +86,14 @@ async function runTests() {
   const weekRes = await handleAdminGetAnalyticsSummary(weekReq, env);
   const weekData = await weekRes.json() as any;
   assert(weekData.period === '7d', 'Periyot 7d olmalı');
-  assert(weekData.activeUsers > todayData.activeUsers, 'Haftalık kullanıcı günlükten fazla olmalı');
 
-  // 5. Önbellek testi (İkinci çağrıda X-Cache: HIT)
-  const cachedReq = new Request('http://localhost:8787/api/v1/admin/analytics/summary?period=today', {
+  // 5. Yapılandırılmamış durumda X-Cache: MISS (önbelleğe alınmaz)
+  const uncachedReq = new Request('http://localhost:8787/api/v1/admin/analytics/summary?period=today', {
     method: 'GET',
     headers: { Authorization: `Bearer ${validSessionToken}` },
   });
-  const cachedRes = await handleAdminGetAnalyticsSummary(cachedReq, env);
-  assert(cachedRes.headers.get('X-Cache') === 'HIT', 'İkinci sorguda X-Cache: HIT olmalı');
+  const uncachedRes = await handleAdminGetAnalyticsSummary(uncachedReq, env);
+  assert(uncachedRes.headers.get('X-Cache') === 'MISS', 'Yapılandırılmamış durumda X-Cache: MISS olmalı');
 
   // 6. Zorunlu yenileme testi (refresh=1 ile X-Cache: MISS)
   const refreshReq = new Request('http://localhost:8787/api/v1/admin/analytics/summary?period=today&refresh=1', {
@@ -104,7 +103,7 @@ async function runTests() {
   const refreshRes = await handleAdminGetAnalyticsSummary(refreshReq, env);
   assert(refreshRes.headers.get('X-Cache') === 'MISS', 'refresh=1 ile X-Cache: MISS dönmeli');
 
-  // 7. GA4 yapılandırması & Fallback dayanıklılık testi
+  // 7. GA4 yapılandırması & Hata dayanıklılık testi
   const ga4Env = {
     ...env,
     GA4_PROPERTY_ID: '536224806',
@@ -117,8 +116,8 @@ async function runTests() {
   const fallbackRes = await handleAdminGetAnalyticsSummary(fallbackReq, ga4Env);
   assert(fallbackRes.status === 200, 'Bozuk GA4 anahtarında API çökmeyip HTTP 200 dönmeli');
   const fallbackData = await fallbackRes.json() as any;
-  assert(fallbackData.source === 'telemetry', 'Hatalı GA4 anahtarında source telemetry fallback olmalı');
-  assert(fallbackData.activeUsers > 0, 'Fallback aktif kullanıcı sayısı üretilmeli');
+  assert(fallbackData.source === 'error', 'Hatalı GA4 anahtarında source error olmalı');
+  assert(fallbackData.activeUsers === 0, 'Hata durumunda sahte kullanıcı üretilmemeli');
 
   // 8. Canlı GA4 Entegrasyon Testi (Varsa .dev.vars içerisinden okur)
   try {

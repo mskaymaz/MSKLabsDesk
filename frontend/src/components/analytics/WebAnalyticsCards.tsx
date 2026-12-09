@@ -17,15 +17,19 @@ interface PlatformStats {
   posts: number;
 }
 
-const GA_PROPERTY_ID = '536224806';
-const GA_AUTH_USER = 'msklabs.org@gmail.com';
+const DEFAULT_GA_PROPERTY_ID = '536224806';
+const DEFAULT_GA_AUTH_USER = 'msklabs.org@gmail.com';
 
-export const buildGaUrl = (hashPath: string): string =>
-  `https://analytics.google.com/analytics/web/?authuser=${encodeURIComponent(GA_AUTH_USER)}#/p${GA_PROPERTY_ID}/${hashPath}`;
+export const buildGaUrl = (
+  hashPath: string,
+  propertyId: string = DEFAULT_GA_PROPERTY_ID,
+  authUser: string = DEFAULT_GA_AUTH_USER
+): string =>
+  `https://analytics.google.com/analytics/web/?authuser=${encodeURIComponent(authUser)}#/p${encodeURIComponent(propertyId)}/${hashPath}`;
 
-const GA_CARDS = [
+const GA_CARD_DEFS = [
   {
-    href: buildGaUrl('realtime/overview'),
+    hashPath: 'realtime/overview',
     title: 'Anlık Ziyaretçiler',
     desc: 'Son 30 dakikadaki canlı kullanıcılar ve aktif sayfalar',
     bg: 'rgba(59, 130, 246, 0.15)',
@@ -33,7 +37,7 @@ const GA_CARDS = [
     Icon: Users,
   },
   {
-    href: buildGaUrl('reports/intelligenthome'),
+    hashPath: 'reports/intelligenthome',
     title: 'Bölgesel Harita',
     desc: 'Türkiye illeri ve dünya genelinde ziyaretçi yoğunluğu',
     bg: 'rgba(34, 197, 94, 0.15)',
@@ -41,7 +45,7 @@ const GA_CARDS = [
     Icon: MapPin,
   },
   {
-    href: buildGaUrl('reports/reportinghub'),
+    hashPath: 'reports/reportinghub',
     title: 'Popüler Sayfalar',
     desc: 'Blog makaleleri, uygulamalar ve sayfa görüntüleme sayıları',
     bg: 'rgba(168, 85, 247, 0.15)',
@@ -49,7 +53,7 @@ const GA_CARDS = [
     Icon: FileText,
   },
   {
-    href: buildGaUrl('reports/intelligenthome'),
+    hashPath: 'reports/intelligenthome',
     title: 'Trafik & Arama',
     desc: 'Google organik arama, doğrudan ve yönlendiren kaynaklar',
     bg: 'rgba(245, 158, 11, 0.15)',
@@ -58,7 +62,15 @@ const GA_CARDS = [
   },
 ];
 
-export const WebAnalyticsCards: React.FC<{ platformStats: PlatformStats }> = ({ platformStats }) => {
+export const WebAnalyticsCards: React.FC<{
+  platformStats: PlatformStats;
+  gaPropertyId?: string;
+  gaAuthUser?: string;
+}> = ({ platformStats, gaPropertyId, gaAuthUser }) => {
+  const gaCards = GA_CARD_DEFS.map((card) => ({
+    ...card,
+    href: buildGaUrl(card.hashPath, gaPropertyId || DEFAULT_GA_PROPERTY_ID, gaAuthUser || DEFAULT_GA_AUTH_USER),
+  }));
   const statItems = [
     { label: 'Blog Yazıları', value: platformStats.posts, sub: 'Yayında içerikler', color: '#60a5fa', Icon: BookOpen },
     { label: 'Yorumlar', value: platformStats.comments, sub: 'Okuyucu etkileşimi', color: '#4ade80', Icon: MessageSquare },
@@ -73,7 +85,7 @@ export const WebAnalyticsCards: React.FC<{ platformStats: PlatformStats }> = ({ 
           Google Analytics 4 — Doğrudan Canlı Raporlar
         </h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
-          {GA_CARDS.map(({ href, title, desc, bg, color, Icon }) => (
+          {gaCards.map(({ href, title, desc, bg, color, Icon }) => (
             <a
               key={title}
               href={href}
