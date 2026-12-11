@@ -1,6 +1,14 @@
 # MSKLabsDesk — İlerleme ve Durum Raporu (PROGRESS.md)
 > **Amaç:** Geliştirme sürecinde yapılan son işlemlerin, aşamaların ve oturum özetlerinin AI asistanları ve geliştirici tarafından takip edilmesi için kullanılır.
 
+## 📌 Son Güncelleme [11.12.2026 - 21:19] — DATE COUNTER v1.1.3 YAYIN & DAĞITIM GÜNCELLEMESİ [✓]
+* **Tamamlanan İşlemler:**
+  1. **R2 & D1:** `DateCounter-v1.1.3.exe` R2 `msklabs-releases/date_counter/v1.1.3/DateCounter-v1.1.3.exe` anahtarına yüklendi; uzak D1 `app_versions` tablosuna `ver_date_counter_113` eklendi.
+  2. **`MSKLabsDesk` (`downloadProxy.ts`):** `KNOWN_R2_ASSETS.date_counter` fallback kaydı `v1.1.3` olarak güncellendi (`apiDownloadProxy.test.ts` 19/19 PASS) ve `msklabsdesk-backend` Worker deploy edildi.
+  3. **`MSKLabsApps` & `MSKLabsWeb`:** `app_catalog.json`, `manifests/date_counter.json`, `apps/date_counter.html`, `app.html` ve `apps.html` `v1.1.3` sürümüne güncellendi.
+
+---
+
 ## 📌 Son Güncelleme [09.12.2026 - 11:16] — PANEL ANALİTİK & ÇOK DİLLİ YORUM ONAYI GÜNCELLEMESİ [✓]
 * **Tamamlanan İşlemler:**
   1. **GA4 Sahte Fallback Temizliği & Dil Kırılımı (`adminAnalytics.ts`, `ga4.ts`, `AnalyticsSummaryCard.tsx`, `types/index.ts`):** GA4 erişilemediğinde sahte telemetri üretimi kaldırılarak `unconfigured`/`error` durum bildirimi döndürüldü; `pagePath` üzerinden `TR`/`EN`/`AR` trafik kırılımı ve panelde `Diller` sekmesi eklendi (`apiAnalyticsSummary.test.ts` canlı GA4 testi dahil PASS).
