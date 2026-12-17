@@ -108,8 +108,9 @@ async function fetchCloudflareGraphQL(token: string, accountId: string) {
             filter: { datetime_geq: $todayStart, datetime_leq: $nowIso }
             limit: 100
           ) {
+            dimensions { scriptName }
             sum { requests subrequests }
-            quantiles { cpuTimeP99 }
+            quantiles { cpuTimeP50 cpuTimeP99 }
           }
           d1AnalyticsAdaptiveGroups(
             filter: { datetime_geq: $todayStart, datetime_leq: $nowIso }
@@ -167,13 +168,22 @@ async function fetchCloudflareGraphQL(token: string, accountId: string) {
 
   let workerRequests = 0;
   let workerSubrequests = 0;
+  let workerCpuP50WeightedUs = 0;
   let workerCpuP99Us = 0;
+  let topCpuScript: string | null = null;
   for (const row of (account.workersInvocationsAdaptive || [])) {
-    workerRequests += Number(row?.sum?.requests || 0);
+    const reqs = Number(row?.sum?.requests || 0);
+    workerRequests += reqs;
     workerSubrequests += Number(row?.sum?.subrequests || 0);
+    const p50 = Number(row?.quantiles?.cpuTimeP50 || 0);
     const p99 = Number(row?.quantiles?.cpuTimeP99 || 0);
-    if (p99 > workerCpuP99Us) workerCpuP99Us = p99;
+    workerCpuP50WeightedUs += p50 * reqs;
+    if (p99 > workerCpuP99Us) {
+      workerCpuP99Us = p99;
+      topCpuScript = row?.dimensions?.scriptName || null;
+    }
   }
+  const avgP50Us = workerRequests > 0 ? workerCpuP50WeightedUs / workerRequests : 0;
 
   let d1RowsRead = 0;
   let d1RowsWritten = 0;
@@ -205,7 +215,9 @@ async function fetchCloudflareGraphQL(token: string, accountId: string) {
   return {
     workerRequests,
     workerSubrequests,
+    workerCpuP50Ms: Math.round((avgP50Us / 1000) * 100) / 100,
     workerCpuP99Ms: Math.round((workerCpuP99Us / 1000) * 100) / 100,
+    topCpuScript,
     d1RowsRead,
     d1RowsWritten,
     d1SizeBytes,
@@ -217,7 +229,9 @@ async function fetchCloudflareGraphQL(token: string, accountId: string) {
 
 function buildQuotaItems(metrics: {
   workerRequests: number | null;
+  workerCpuP50Ms: number | null;
   workerCpuP99Ms: number | null;
+  topCpuScript: string | null;
   d1RowsRead: number | null;
   d1RowsWritten: number | null;
   d1SizeBytes: number | null;
@@ -246,15 +260,19 @@ function buildQuotaItems(metrics: {
     {
       id: 'workers_cpu',
       service: 'Workers',
-      label: 'Workers — İstek Başı CPU Süresi (P99)',
-      used: metrics.workerCpuP99Ms,
+      label: 'Workers — İstek Başı CPU Süresi (Medyan / P99)',
+      used: metrics.workerCpuP50Ms,
       limit: 10,
       unit: 'ms',
-      usedDisplay: metrics.workerCpuP99Ms !== null ? `${metrics.workerCpuP99Ms} ms` : '—',
+      usedDisplay: metrics.workerCpuP50Ms !== null
+        ? `${metrics.workerCpuP50Ms} ms (P99: ${metrics.workerCpuP99Ms ?? 0} ms)`
+        : '—',
       limitDisplay: '10 ms / istek',
-      percentage: calcPct(metrics.workerCpuP99Ms, 10),
+      percentage: calcPct(metrics.workerCpuP50Ms, 10),
       paidAndOverageNote: '($5/ay: 30M CPU ms/ay, istek başı 30 sn–5 dk; aşım +$0.02 / 1M ms)',
-      behaviorNote: 'Aşılınca ilgili istek kesilir; ağ/DB bekleme süresi CPU kotasından düşmez.',
+      behaviorNote: metrics.topCpuScript && metrics.workerCpuP99Ms !== null
+        ? `En yüksek P99: ${metrics.topCpuScript} (${metrics.workerCpuP99Ms} ms). İstek başı 10 ms aşılırsa o istek kesilir; ağ/DB bekleme süresi CPU'dan düşmez.`
+        : 'Aşılınca ilgili istek kesilir; ağ/DB bekleme süresi CPU kotasından düşmez.',
       overageType: 'hard_stop',
     },
     {
@@ -443,7 +461,9 @@ export async function handleAdminGetCloudflareQuotas(request: Request, env: Clou
     if (!token) {
       const items = buildQuotaItems({
         workerRequests: null,
+        workerCpuP50Ms: null,
         workerCpuP99Ms: null,
+        topCpuScript: null,
         d1RowsRead: null,
         d1RowsWritten: null,
         d1SizeBytes: localD1Bytes,
@@ -468,7 +488,9 @@ export async function handleAdminGetCloudflareQuotas(request: Request, env: Clou
       const m = await fetchCloudflareGraphQL(token, accountId);
       const items = buildQuotaItems({
         workerRequests: m.workerRequests,
+        workerCpuP50Ms: m.workerCpuP50Ms,
         workerCpuP99Ms: m.workerCpuP99Ms,
+        topCpuScript: m.topCpuScript,
         d1RowsRead: m.d1RowsRead,
         d1RowsWritten: m.d1RowsWritten,
         d1SizeBytes: m.d1SizeBytes > 0 ? m.d1SizeBytes : localD1Bytes,
@@ -491,7 +513,9 @@ export async function handleAdminGetCloudflareQuotas(request: Request, env: Clou
     } catch (err: any) {
       const items = buildQuotaItems({
         workerRequests: null,
+        workerCpuP50Ms: null,
         workerCpuP99Ms: null,
+        topCpuScript: null,
         d1RowsRead: null,
         d1RowsWritten: null,
         d1SizeBytes: localD1Bytes,
