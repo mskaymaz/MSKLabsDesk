@@ -501,6 +501,30 @@ export interface AnalyticsSummaryResponse {
   lastUpdated: string;
 }
 
+export interface CloudflareQuotaItem {
+  id: string;
+  service: 'Workers' | 'D1' | 'R2' | 'Pages & Assets' | 'Email Routing';
+  label: string;
+  used: number | null;
+  limit: number | null;
+  unit: string;
+  usedDisplay: string;
+  limitDisplay: string;
+  percentage: number | null;
+  paidAndOverageNote: string;
+  behaviorNote: string;
+  overageType: 'hard_stop' | 'auto_bill' | 'free';
+}
+
+export interface CloudflareQuotasResponse {
+  success: boolean;
+  source: 'cloudflare' | 'cache' | 'unconfigured' | 'error';
+  notice?: string;
+  lastUpdated: string;
+  accountId: string;
+  items: CloudflareQuotaItem[];
+}
+
 export interface DownloadsSummaryResponse {
   success: boolean;
   totalDownloads: number;

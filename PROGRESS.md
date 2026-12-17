@@ -1,6 +1,13 @@
 # MSKLabsDesk — İlerleme ve Durum Raporu (PROGRESS.md)
 > **Amaç:** Geliştirme sürecinde yapılan son işlemlerin, aşamaların ve oturum özetlerinin AI asistanları ve geliştirici tarafından takip edilmesi için kullanılır.
 
+## 📌 Son Güncelleme [17.12.2026 - 10:24] — CLOUDFLARE ÜCRETSİZ KOTA & KULLANIM TAKİP SEKMESİ [✓]
+* **Tamamlanan İşlemler:**
+  1. **Backend (`adminCloudflare.ts`, `index.ts`):** `GET /api/v1/admin/cloudflare/quotas` uç noktası eklendi; `CF_API_TOKEN` ile Cloudflare GraphQL Analytics API üzerinden Workers, D1 ve R2 kullanımı 5 dk önbellekli çekilir, D1 boyutu yerel `PRAGMA` ile okunur.
+  2. **Frontend (`CloudflareQuotasTab.tsx`, `AnalyticsView.tsx`, `api.ts`, `types/index.ts`):** İstatistikler altında **Cloudflare Kotaları** sekmesi eklendi; her metrik ayrı satırda `kullanılan / kota`, `%` çubuğu, parantez içi `$5/ay` ve güncel aşım ücreti (`$0.0185 / GB-ay` / `Aşımı ücretsiz`) ile davranış notunu gösterir (`frontend` `npm run build` PASS).
+
+---
+
 ## 📌 Son Güncelleme [11.12.2026 - 21:19] — DATE COUNTER v1.1.3 YAYIN & DAĞITIM GÜNCELLEMESİ [✓]
 * **Tamamlanan İşlemler:**
   1. **R2 & D1:** `DateCounter-v1.1.3.exe` R2 `msklabs-releases/date_counter/v1.1.3/DateCounter-v1.1.3.exe` anahtarına yüklendi; uzak D1 `app_versions` tablosuna `ver_date_counter_113` eklendi.

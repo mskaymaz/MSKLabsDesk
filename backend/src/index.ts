@@ -14,6 +14,7 @@ import { handleAdminGetSubscribers, handleAdminBroadcastNewsletter, handleAdminG
 import { handleAdminGetUnifiedInbox, handleAdminGetInboxSummary } from './routes/adminInboxUnified';
 import { handleAdminMediaUpload, handleAdminMediaDelete } from './routes/adminMedia';
 import { handleAdminGetAnalyticsSummary } from './routes/adminAnalytics';
+import { handleAdminGetCloudflareQuotas } from './routes/adminCloudflare';
 import { handleDownloadProxy, handleAdminGetDownloadsSummary } from './routes/downloadProxy';
 import { handleTelemetryHeartbeat, handleAdminGetTelemetryOverview } from './routes/telemetry';
 import { handleAdminTTSGenerate, handleAdminTTSStatus, handleAdminTTSApprove, handleAdminTTSUnpublish, handleAdminTTSRegenerate, handlePublicAudioDelivery } from './routes/adminTts';
@@ -33,6 +34,8 @@ export interface Env extends EmailEnv, AIEnv, AuthEnv {
   MEDIA: R2Bucket;
   GA4_PROPERTY_ID?: string;
   GA4_SERVICE_ACCOUNT_KEY?: string;
+  CF_API_TOKEN?: string;
+  CF_ACCOUNT_ID?: string;
 }
 
 export default {
@@ -134,6 +137,8 @@ export default {
       response = await handleDownloadProxy(request, env, ctx);
     } else if ((path === '/api/v1/admin/analytics/summary' || path === '/api/admin/analytics/summary') && request.method === 'GET') {
       response = await handleAdminGetAnalyticsSummary(request, env);
+    } else if ((path === '/api/v1/admin/cloudflare/quotas' || path === '/api/admin/cloudflare/quotas') && request.method === 'GET') {
+      response = await handleAdminGetCloudflareQuotas(request, env);
     } else if ((path === '/api/v1/admin/downloads/summary' || path === '/api/admin/downloads/summary') && request.method === 'GET') {
       response = await handleAdminGetDownloadsSummary(request, env);
     } else if (path === '/api/v1/telemetry/heartbeat' && request.method === 'POST') {

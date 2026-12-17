@@ -1,4 +1,4 @@
-import type { Ticket, TicketDetailResponse, CommentItem, Subscriber, StudioBlock, UnifiedInboxResponse, InboxSummaryResponse, AnalyticsSummaryResponse, DownloadsSummaryResponse, TelemetryOverviewResponse } from '../types';
+import type { Ticket, TicketDetailResponse, CommentItem, Subscriber, StudioBlock, UnifiedInboxResponse, InboxSummaryResponse, AnalyticsSummaryResponse, CloudflareQuotasResponse, DownloadsSummaryResponse, TelemetryOverviewResponse } from '../types';
 
 const API_BASE = import.meta.env.VITE_API_URL || (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1' ? 'https://msklabsdesk-backend.msklabs-org.workers.dev/api' : 'http://localhost:8787/api');
 
@@ -91,6 +91,18 @@ export const api = {
     if (!res.ok) {
       const err = await res.json().catch(() => ({ error: 'Analitik verileri yüklenemedi.' }));
       throw new Error(err.error || 'Analitik verileri yüklenemedi.');
+    }
+    return res.json();
+  },
+
+  async getCloudflareQuotas(refresh = false): Promise<CloudflareQuotasResponse> {
+    const query = refresh ? '?refresh=1' : '';
+    const res = await authFetch(`${API_BASE}/admin/cloudflare/quotas${query}`, {
+      headers: getHeaders(),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ error: 'Cloudflare kota verileri yüklenemedi.' }));
+      throw new Error(err.error || 'Cloudflare kota verileri yüklenemedi.');
     }
     return res.json();
   },
