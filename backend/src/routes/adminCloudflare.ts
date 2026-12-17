@@ -104,9 +104,9 @@ async function fetchCloudflareGraphQL(token: string, accountId: string) {
     query ($accountTag: string!, $todayStart: Time!, $monthStart: Time!, $dayAgo: Time!, $nowIso: Time!) {
       viewer {
         accounts(filter: { accountTag: $accountTag }) {
-          workersInvocationsAdaptiveGroups(
+          workersInvocationsAdaptive(
             filter: { datetime_geq: $todayStart, datetime_leq: $nowIso }
-            limit: 20
+            limit: 100
           ) {
             sum { requests subrequests }
             quantiles { cpuTimeP99 }
@@ -168,7 +168,7 @@ async function fetchCloudflareGraphQL(token: string, accountId: string) {
   let workerRequests = 0;
   let workerSubrequests = 0;
   let workerCpuP99Us = 0;
-  for (const row of (account.workersInvocationsAdaptiveGroups || [])) {
+  for (const row of (account.workersInvocationsAdaptive || [])) {
     workerRequests += Number(row?.sum?.requests || 0);
     workerSubrequests += Number(row?.sum?.subrequests || 0);
     const p99 = Number(row?.quantiles?.cpuTimeP99 || 0);
