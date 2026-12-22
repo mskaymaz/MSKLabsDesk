@@ -220,7 +220,7 @@ export async function handleAdminGetUnifiedInbox(
 
 export async function handleAdminGetInboxSummary(
   request: Request,
-  env: { DB: D1Database } & AuthEnv
+  env: { DB: D1Database; GMAIL_BRIDGE_URL?: string; GMAIL_BRIDGE_SECRET?: string } & AuthEnv
 ): Promise<Response> {
   const admin = await verifyAuthToken(request, env.ADMIN_JWT_SECRET);
   if (!admin) {
@@ -357,18 +357,7 @@ export async function handleAdminGetInboxSummary(
       supportUrgentTotal += sc.urgent;
     }
 
-    // 3. Kurumsal E-Posta Kutuları
-    const { results: emailRows } = await env.DB.prepare(`
-      SELECT 
-        m.id,
-        m.status,
-        m.urgency,
-        json_extract(me.details, '$.to') as recipient_to
-      FROM messages m
-      LEFT JOIN message_events me ON me.message_id = m.id AND me.actor = 'SYSTEM_EMAIL_ROUTING'
-      WHERE m.category = 'email' AND m.status IN ('new', 'open', 'in_progress')
-    `).all();
-
+    // 3. Kurumsal E-Posta Kutuları (On-demand Gmail Bridge varsa canlı okunmamış, yoksa D1)
     const emailMap: Record<string, number> = {
       iletisim: 0,
       destek: 0,
@@ -376,16 +365,56 @@ export async function handleAdminGetInboxSummary(
       muhtelif: 0,
     };
 
-    for (const em of (emailRows || [])) {
-      const to = String((em as any).recipient_to || '').toLowerCase();
-      if (to.includes('destek') || to.includes('support')) {
-        emailMap.destek++;
-      } else if (to.includes('iletisim') || to.includes('contact')) {
-        emailMap.iletisim++;
-      } else if (to.includes('admin') || to.includes('sistem') || to.includes('bildirim') || to.includes('noreply')) {
-        emailMap.sistem++;
-      } else {
-        emailMap.muhtelif++;
+    let gmailBridgeLoaded = false;
+    const bridgeUrl = (env.GMAIL_BRIDGE_URL || '').trim();
+    if (bridgeUrl) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4000);
+      try {
+        const sep = bridgeUrl.includes('?') ? '&' : '?';
+        const token = (env.GMAIL_BRIDGE_SECRET || '').trim();
+        const target = token ? `${bridgeUrl}${sep}token=${encodeURIComponent(token)}` : bridgeUrl;
+        const gRes = await fetch(target, { signal: controller.signal });
+        if (gRes.ok) {
+          const gJson = (await gRes.json()) as any;
+          if (gJson && gJson.success !== false) {
+            emailMap.iletisim = Number(gJson.iletisim || 0);
+            emailMap.destek = Number(gJson.destek || 0);
+            emailMap.sistem = Number(gJson.sistem || 0);
+            emailMap.muhtelif = Number(gJson.muhtelif || 0);
+            gmailBridgeLoaded = true;
+          }
+        }
+      } catch (gErr) {
+        console.warn('[GMAIL BRIDGE WARNING]', gErr);
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    if (!gmailBridgeLoaded) {
+      const { results: emailRows } = await env.DB.prepare(`
+        SELECT 
+          m.id,
+          m.status,
+          m.urgency,
+          json_extract(me.details, '$.to') as recipient_to
+        FROM messages m
+        LEFT JOIN message_events me ON me.message_id = m.id AND me.actor = 'SYSTEM_EMAIL_ROUTING'
+        WHERE m.category = 'email' AND m.status IN ('new', 'open', 'in_progress')
+      `).all();
+
+      for (const em of (emailRows || [])) {
+        const to = String((em as any).recipient_to || '').toLowerCase();
+        if (to.includes('destek') || to.includes('support')) {
+          emailMap.destek++;
+        } else if (to.includes('iletisim') || to.includes('contact')) {
+          emailMap.iletisim++;
+        } else if (to.includes('admin') || to.includes('sistem') || to.includes('bildirim') || to.includes('noreply')) {
+          emailMap.sistem++;
+        } else {
+          emailMap.muhtelif++;
+        }
       }
     }
 

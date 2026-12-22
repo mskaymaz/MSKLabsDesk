@@ -168,6 +168,15 @@ export async function handleInboundEmail(
       // Event log hatası bilet kaydını bozmamalı
     }
 
+    // Gmail ana kutusuna yönlendirme güvencesi (Email Routing Worker'a bağlandığında mail kaybını önler)
+    if (typeof message.forward === 'function') {
+      try {
+        await message.forward('msklabs.org@gmail.com');
+      } catch (fwdErr) {
+        console.warn('[EMAIL FORWARD WARNING]', fwdErr);
+      }
+    }
+
     return { success: true, ticketId };
   } catch (err: any) {
     console.error('[INBOUND EMAIL PROCESSING ERROR]', err);

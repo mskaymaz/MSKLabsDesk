@@ -36,6 +36,8 @@ export interface Env extends EmailEnv, AIEnv, AuthEnv {
   GA4_SERVICE_ACCOUNT_KEY?: string;
   CF_API_TOKEN?: string;
   CF_ACCOUNT_ID?: string;
+  GMAIL_BRIDGE_URL?: string;
+  GMAIL_BRIDGE_SECRET?: string;
 }
 
 export default {

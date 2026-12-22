@@ -19,6 +19,7 @@ import {
   Layers,
   Clock,
   Smartphone,
+  ExternalLink,
 } from 'lucide-react';
 import { api } from '../services/api';
 import type { InboxSummaryResponse } from '../types';
@@ -107,6 +108,17 @@ export const InboxView: React.FC<InboxViewProps> = ({ onNavigate }) => {
   useEffect(() => {
     fetchSummary('all');
   }, []);
+
+  const openGmailBox = (boxKey: string) => {
+    const base = 'https://mail.google.com/mail/u/?authuser=msklabs.org@gmail.com';
+    const hashMap: Record<string, string> = {
+      iletisim: '#search/in%3Ainbox+to%3A(iletisim%40msklabs.org+OR+contact%40msklabs.org)',
+      destek: '#search/in%3Ainbox+to%3A(destek%40msklabs.org+OR+support%40msklabs.org)',
+      sistem: '#search/in%3Ainbox+to%3A(admin%40msklabs.org+OR+bildirim%40msklabs.org+OR+noreply%40msklabs.org)',
+      muhtelif: '#inbox',
+    };
+    window.open(`${base}${hashMap[boxKey] || '#inbox'}`, '_blank', 'noopener,noreferrer');
+  };
 
   const toggleGroup = (group: 'blog' | 'support' | 'email') => {
     setExpandedGroups(prev => ({ ...prev, [group]: !prev[group] }));
@@ -460,7 +472,8 @@ export const InboxView: React.FC<InboxViewProps> = ({ onNavigate }) => {
                 <div
                   key={box.key}
                   className="inbox-station-row"
-                  onClick={() => onNavigate('tickets', { category: 'email' })}
+                  onClick={() => openGmailBox(box.key)}
+                  title="msklabs.org@gmail.com kutusunda aç"
                 >
                   <div className="inbox-station-row-left">
                     <div className="inbox-icon-box">
@@ -473,11 +486,11 @@ export const InboxView: React.FC<InboxViewProps> = ({ onNavigate }) => {
                   </div>
 
                   <div className="inbox-station-badges-wrap">
-                    {renderBadge('Y', box.new, 'Cevap Bekleyen E-Posta', 'info', (e) => {
+                    {renderBadge('Y', box.new, 'Cevap Bekleyen E-Posta (Gmail\'de Aç)', 'info', (e) => {
                       e.stopPropagation();
-                      onNavigate('tickets', { category: 'email', status: 'new' });
+                      openGmailBox(box.key);
                     })}
-                    <ChevronRight size={13} style={{ color: 'var(--text-muted)', opacity: 0.6, marginLeft: '2px', flexShrink: 0 }} />
+                    <ExternalLink size={13} style={{ color: 'var(--text-muted)', opacity: 0.65, marginLeft: '2px', flexShrink: 0 }} />
                   </div>
                 </div>
               ))}
